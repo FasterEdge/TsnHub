@@ -62,7 +62,7 @@ OPC UA Subscriber
 | 运行统计 | 输出 accepted、released、dropped_loss、dropped_queue、shaped_deferrals、credit_deferrals |
 | 端到端时延统计 | 按优先级统计 p50/p90/p99/max/mean 时延、抖动与乱序，CSV/JSON 可导出 |
 | UDP 转发 | 支持 Linux/macOS BSD Socket 与 Windows Winsock2 |
-| open62541 | 链接 open62541 1.5.9；Linux 原生 PubSub 模式使用 UDP/UADP |
+| open62541 | 链接 open62541 1.5；Docker 源码构建固定 1.5.11，Conan Center 提供 1.5.8；Linux 原生 PubSub 模式使用 UDP/UADP |
 
 ## 四、目录结构
 
@@ -116,8 +116,8 @@ TsnHub/
 - CMake >= 3.23
 - Conan 2.x
 - C++17 编译器
-- CLI11 2.6
-- open62541 1.5.9
+- CLI11 2.7.2
+- open62541 1.5（Conan Center 1.5.8；Docker 源码构建 1.5.11）
 
 Portable PubSub 模式也可以在 macOS 和 Windows 构建。open62541 原生 UDP/UADP PubSub 模式统一以 Linux/Docker 为目标环境。
 
@@ -178,7 +178,7 @@ open62541，配置阶段直接报错，不会静默降级成 Portable 模式。
 输出示例：
 
 ```text
-open62541=1.5.9
+open62541=1.5.11
 native_pubsub=false
 portable_pubsub=true
 portable_scheduler=true
@@ -187,7 +187,8 @@ egress_shaping=true
 stats_formats=summary,table,csv,json
 ```
 
-在 Linux 原生 PubSub 构建中，`native_pubsub` 应为 `true`。
+在 Linux 原生 PubSub 构建中，`native_pubsub` 应为 `true`。Docker 构建固定
+open62541 1.5.11，Conan Center 当前提供 1.5.8；两处输出的版本号分别对应实际链接版本。
 
 ## 七、Portable PubSub 运行方式
 
@@ -438,7 +439,7 @@ TsnHub --mode native \
 
 ## 十二、Docker 三节点仿真
 
-Dockerfile 从源码构建 open62541 1.5.9，并开启：
+Dockerfile 从源码构建 open62541 1.5.11，并开启：
 
 ```text
 UA_ENABLE_PUBSUB=ON

@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 FROM debian:bookworm-slim AS build
 
-ARG OPEN62541_VERSION=v1.5.9
+ARG OPEN62541_VERSION=v1.5.11
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential ca-certificates cmake ninja-build python3 tar wget \
     && rm -rf /var/lib/apt/lists/*

@@ -62,7 +62,7 @@ The current repository already implements the Linux-native open62541 UDP/UADP Da
 | Runtime statistics | Outputs accepted, released, dropped_loss, dropped_queue, shaped_deferrals, credit_deferrals |
 | End-to-end latency statistics | Per-priority p50/p90/p99/max/mean latency, jitter and reordering; exportable as CSV/JSON |
 | UDP forwarding | Supports Linux/macOS BSD sockets and Windows Winsock2 |
-| open62541 | Links open62541 1.5.9; native PubSub mode on Linux uses UDP/UADP |
+| open62541 | Links open62541 1.5; Docker source builds pin 1.5.11 and Conan Center provides 1.5.8; native PubSub mode on Linux uses UDP/UADP |
 
 ## 4. Directory Structure
 
@@ -116,8 +116,8 @@ Native PubSub and Docker files:
 - CMake >= 3.23
 - Conan 2.x
 - C++17 compiler
-- CLI11 2.6
-- open62541 1.5.9
+- CLI11 2.7.2
+- open62541 1.5 (Conan Center 1.5.8; Docker source build 1.5.11)
 
 Portable PubSub mode can also be built on macOS and Windows. The open62541 native UDP/UADP PubSub mode targets Linux/Docker as the runtime environment.
 
@@ -184,7 +184,7 @@ View the current build capabilities:
 Example output:
 
 ```text
-open62541=1.5.9
+open62541=1.5.11
 native_pubsub=false
 portable_pubsub=true
 portable_scheduler=true
@@ -193,7 +193,9 @@ egress_shaping=true
 stats_formats=summary,table,csv,json
 ```
 
-In a Linux Native PubSub build, `native_pubsub` should be `true`.
+In a Linux Native PubSub build, `native_pubsub` should be `true`. Docker builds pin
+open62541 1.5.11, while Conan Center currently provides 1.5.8; the reported version
+matches the library actually linked.
 
 ## 7. Running in Portable PubSub Mode
 
@@ -470,7 +472,7 @@ credit, gate phase error within threshold).
 
 ## 12. Docker Three-Node Simulation
 
-The Dockerfile builds open62541 1.5.9 from source with:
+The Dockerfile builds open62541 1.5.11 from source with:
 
 ```text
 UA_ENABLE_PUBSUB=ON
