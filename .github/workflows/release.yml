@@ -70,14 +70,14 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.event.inputs.tag || github.event.release.tag_name || github.ref_name }}
-          name: 'TsnHub v${{ github.event.inputs.tag || github.event.release.tag_name || github.ref_name }}'
+          name: 'TsnHub ${{ github.event.inputs.tag || github.event.release.tag_name || github.ref_name }}'
           body: |
-            ## TsnHub v${{ github.event.inputs.tag || github.event.release.tag_name || github.ref_name }}
+            ## TsnHub ${{ github.event.inputs.tag || github.event.release.tag_name || github.ref_name }}
 
             ### Docker 镜像包
             - `tsnhub-image.tar.gz`：`docker load -i tsnhub-image.tar.gz` 导入后即可使用。
 
-            Dockerfile 内已内置 open62541 1.5 编译与 ctest 测试，镜像自带 `TsnHub` 可执行文件。
+            Dockerfile 内已内置 open62541 1.5.11 编译与 ctest 测试，镜像自带 `TsnHub` 可执行文件。
           files: |
             release/tsnhub-image.tar.gz
             release/checksums-md5.txt
